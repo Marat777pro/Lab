@@ -1,0 +1,7 @@
+TRAIN;055Б;Гомель — Минск
+LOCO;ТЭП70БС-112;135;4000;Тепловоз
+CARRIAGE;Luxury;СВ-01;58;14;420.5;true
+CARRIAGE;ReservedSeat;ПЛ-02;54;51;1120.0;true
+CARRIAGE;Compartment;КП-03;56;32;840.0;true
+CARRIAGE;ReservedSeat;ПЛ-04;54;48;980.5;true
+CARRIAGE;Compartment;КП-05;56;25;610.0;false
