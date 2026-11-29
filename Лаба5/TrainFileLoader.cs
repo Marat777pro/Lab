@@ -17,20 +17,20 @@ public static class TrainFileLoader
                 continue;
 
             string[] parts = line.Split(';');
-            string recordType = parts.Trim().ToUpperInvariant();
+            string recordType = parts[0].Trim().ToUpperInvariant();
 
             switch (recordType)
             {
                 case "TRAIN":
-                    builder.SetRouteInfo(parts, parts);
+                    builder.SetRouteInfo(parts[1], parts[2]);
                     break;
 
                 case "LOCO":
                     Locomotive loco = new Locomotive(
-                        parts,
-                        double.Parse(parts, CultureInfo.InvariantCulture),
-                        int.Parse(parts),
-                        parts);
+                        parts[1],
+                        double.Parse(parts[2], CultureInfo.InvariantCulture),
+                        int.Parse(parts[3]),
+                        parts[4]);
                     builder.AttachLocomotive(loco);
                     break;
 
@@ -45,12 +45,12 @@ public static class TrainFileLoader
 
     private static PassengerCarriage ParseCarriage(string[] parts)
     {
-        string type = parts;
-        string serial = parts;
-        double weight = double.Parse(parts, CultureInfo.InvariantCulture);
-        int passengers = int.Parse(parts);
-        double baggage = double.Parse(parts, CultureInfo.InvariantCulture);
-        bool extraFeature = bool.Parse(parts);
+        string type = parts[1];
+        string serial = parts[2];
+        double weight = double.Parse(parts[3], CultureInfo.InvariantCulture);
+        int passengers = int.Parse(parts[4]);
+        double baggage = double.Parse(parts[5], CultureInfo.InvariantCulture);
+        bool extraFeature = bool.Parse(parts[6]);
 
         switch (type)
         {
