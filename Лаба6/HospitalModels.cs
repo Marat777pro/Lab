@@ -54,16 +54,16 @@ namespace BusinessObjects
 			get { return ReleaseDate.HasValue; }
 		}
 
-		public HospitalPatient()
-		{
-			PatientId = Guid.NewGuid().ToString();
-			ArrivalDate = DateTime.Now;
-			RegisterRule(new NotEmptyRule(nameof(Name), "ФИО пациента обязательно для заполнения."));
-			RegisterRule(new GreaterThanZeroRule(nameof(YearsOld), "Возраст пациента должен превышать 0."));
-			RegisterRule(new NotEmptyRule(nameof(PrimaryDiagnosis), "Необходимо указать первичный диагноз."));
-		}
+        public HospitalPatient()
+        {
+            PatientId = Guid.NewGuid().ToString();
+            ArrivalDate = DateTime.Now;
+            RegisterRule(new NotEmptyRule(nameof(Name), "ФИО пациента обязательно для заполнения."));
+            RegisterRule(new NumberRangeRule(nameof(YearsOld), 1, 120, "Возраст пациента должен быть от 1 до 120 лет."));
+            RegisterRule(new NotEmptyRule(nameof(PrimaryDiagnosis), "Необходимо указать первичный диагноз."));
+        }
 
-		public override string ToString()
+        public override string ToString()
 		{
 			return $"{Name}, {YearsOld} лет ({Ward})";
 		}

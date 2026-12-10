@@ -54,6 +54,25 @@ namespace BusinessObjects.BusinessRules
             return Convert.ToDouble(raw) > 0;
         }
     }
+    public class NumberRangeRule : ValidationRule
+    {
+        private readonly double _min;
+        private readonly double _max;
+
+        public NumberRangeRule(string fieldName, double min, double max, string message) : base(fieldName, message)
+        {
+            _min = min;
+            _max = max;
+        }
+
+        public override bool Check(DomainEntity target)
+        {
+            object raw = ExtractValue(target);
+            if (raw == null) return false;
+            double value = Convert.ToDouble(raw);
+            return value >= _min && value <= _max;
+        }
+    }
 }
 
 namespace BusinessObjects
