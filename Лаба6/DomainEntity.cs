@@ -1,0 +1,94 @@
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+
+namespace BusinessObjects.BusinessRules
+{
+    public abstract class ValidationRule
+    {
+        public string FieldName { get; set; }
+        public string Message { get; set; }
+
+        protected ValidationRule(string fieldName, string message)
+        {
+            FieldName = fieldName;
+            Message = message;
+        }
+
+        protected ValidationRule(string fieldName)
+        {
+            FieldName = fieldName;
+            Message = $"Поле {fieldName} заполнено некорректно.";
+        }
+
+        protected object ExtractValue(DomainEntity target)
+        {
+            PropertyInfo info = target.GetType().GetProperty(FieldName);
+            if (info == null) return null;
+            return info.GetValue(target, null);
+        }
+
+        public abstract bool Check(DomainEntity target);
+    }
+
+    public class NotEmptyRule : ValidationRule
+    {
+        public NotEmptyRule(string fieldName, string message) : base(fieldName, message) { }
+
+        public override bool Check(DomainEntity target)
+        {
+            object raw = ExtractValue(target);
+            if (raw == null) return false;
+            return !string.IsNullOrWhiteSpace(raw.ToString());
+        }
+    }
+
+    public class GreaterThanZeroRule : ValidationRule
+    {
+        public GreaterThanZeroRule(string fieldName, string message) : base(fieldName, message) { }
+
+        public override bool Check(DomainEntity target)
+        {
+            object raw = ExtractValue(target);
+            if (raw == null) return false;
+            return Convert.ToDouble(raw) > 0;
+        }
+    }
+}
+
+namespace BusinessObjects
+{
+    using BusinessRules;
+
+    public abstract class DomainEntity
+    {
+        private readonly List<ValidationRule> _validationRules = new List<ValidationRule>();
+        private readonly List<string> _validationErrors = new List<string>();
+
+        public List<string> ValidationErrors
+        {
+            get { return _validationErrors; }
+        }
+
+        public bool ValidateAll()
+        {
+            _validationErrors.Clear();
+            bool status = true;
+
+            for (int index = 0; index < _validationRules.Count; index++)
+            {
+                if (!_validationRules[index].Check(this))
+                {
+                    status = false;
+                    _validationErrors.Add(_validationRules[index].Message);
+                }
+            }
+            return status;
+        }
+
+        protected void RegisterRule(ValidationRule rule)
+        {
+            _validationRules.Add(rule);
+        }
+    }
+}

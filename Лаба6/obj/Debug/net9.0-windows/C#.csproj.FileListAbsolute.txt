@@ -1,0 +1,15 @@
+D:\Lab\Лаба6\obj\Debug\net9.0-windows\C#.GeneratedMSBuildEditorConfig.editorconfig
+D:\Lab\Лаба6\obj\Debug\net9.0-windows\C#.AssemblyInfoInputs.cache
+D:\Lab\Лаба6\obj\Debug\net9.0-windows\C#.AssemblyInfo.cs
+D:\Lab\Лаба6\obj\Debug\net9.0-windows\C#.csproj.CoreCompileInputs.cache
+D:\Lab\Лаба6\obj\Debug\net9.0-windows\C#.sourcelink.json
+D:\Lab\Лаба6\obj\Debug\net9.0-windows\C#.genruntimeconfig.cache
+D:\Lab\Лаба6\bin\Debug\net9.0-windows\C#.exe
+D:\Lab\Лаба6\bin\Debug\net9.0-windows\C#.deps.json
+D:\Lab\Лаба6\bin\Debug\net9.0-windows\C#.runtimeconfig.json
+D:\Lab\Лаба6\bin\Debug\net9.0-windows\C#.dll
+D:\Lab\Лаба6\bin\Debug\net9.0-windows\C#.pdb
+D:\Lab\Лаба6\obj\Debug\net9.0-windows\C#.dll
+D:\Lab\Лаба6\obj\Debug\net9.0-windows\refint\C#.dll
+D:\Lab\Лаба6\obj\Debug\net9.0-windows\C#.pdb
+D:\Lab\Лаба6\obj\Debug\net9.0-windows\ref\C#.dll
