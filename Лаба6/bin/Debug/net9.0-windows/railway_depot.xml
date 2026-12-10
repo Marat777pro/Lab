@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RailwayDepotStorage xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Trains>
+    <PassengerTrain>
+      <ValidationErrors />
+      <TrainId>753b751f-e339-48f2-a3c9-21592ba95b89</TrainId>
+      <RouteTitle>№001 Минск — Гродно</RouteTitle>
+      <Composition>
+        <RollingStock xsi:type="Locomotive">
+          <ValidationErrors />
+          <UnitId>8daca947-3591-47a5-9441-c27baaa0ba10</UnitId>
+          <RegistrationNumber>ТЭП70-015</RegistrationNumber>
+          <TareWeightTons>135</TareWeightTons>
+          <PowerKw>2942</PowerKw>
+        </RollingStock>
+        <RollingStock xsi:type="LuxuryCarriage">
+          <ValidationErrors />
+          <UnitId>88f3bcd3-5ffb-45ed-af9c-b6206140660e</UnitId>
+          <RegistrationNumber>014-10012</RegistrationNumber>
+          <TareWeightTons>58</TareWeightTons>
+          <PassengersCount>14</PassengersCount>
+          <BaggageUnits>25</BaggageUnits>
+          <Comfort>Luxury</Comfort>
+          <IncludesMeals>true</IncludesMeals>
+        </RollingStock>
+        <RollingStock xsi:type="CompartmentCarriage">
+          <ValidationErrors />
+          <UnitId>f4b9cb4d-b6d5-4444-b898-61b8885a0c82</UnitId>
+          <RegistrationNumber>014-32089</RegistrationNumber>
+          <TareWeightTons>56</TareWeightTons>
+          <PassengersCount>30</PassengersCount>
+          <BaggageUnits>45</BaggageUnits>
+          <Comfort>Compartment</Comfort>
+          <HasAirConditioning>true</HasAirConditioning>
+        </RollingStock>
+        <RollingStock xsi:type="EconomyCarriage">
+          <ValidationErrors />
+          <UnitId>08a5cb69-15d6-4797-8ae6-6cc341c6b014</UnitId>
+          <RegistrationNumber>014-21045</RegistrationNumber>
+          <TareWeightTons>54</TareWeightTons>
+          <PassengersCount>48</PassengersCount>
+          <BaggageUnits>62</BaggageUnits>
+          <Comfort>Economy</Comfort>
+        </RollingStock>
+        <RollingStock xsi:type="BaggageCarriage">
+          <ValidationErrors />
+          <UnitId>970aaa3a-28b8-4846-99c2-f5f3235a5ff8</UnitId>
+          <RegistrationNumber>014-90004</RegistrationNumber>
+          <TareWeightTons>49</TareWeightTons>
+          <BaggageUnits>180</BaggageUnits>
+        </RollingStock>
+      </Composition>
+    </PassengerTrain>
+  </Trains>
+</RailwayDepotStorage>

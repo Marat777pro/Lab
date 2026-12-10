@@ -49,6 +49,28 @@
       <ArrivalDate>2026-12-10T14:59:12.2094546+03:00</ArrivalDate>
       <ReleaseDate>2026-12-10T14:59:37.7646869+03:00</ReleaseDate>
     </HospitalPatient>
+    <HospitalPatient>
+      <ValidationErrors />
+      <PatientId>0aba0341-afe5-4c6a-944b-0fef7b05cbdf</PatientId>
+      <Name>245235</Name>
+      <YearsOld>253254</YearsOld>
+      <PrimaryDiagnosis>254253</PrimaryDiagnosis>
+      <Ward>Cardiology</Ward>
+      <DoctorId>264f428c-bbdc-44e4-b0eb-e965b7e62497</DoctorId>
+      <ArrivalDate>2026-12-10T17:44:00.4043953+03:00</ArrivalDate>
+      <ReleaseDate>2026-12-10T17:45:02.0720193+03:00</ReleaseDate>
+    </HospitalPatient>
+    <HospitalPatient>
+      <ValidationErrors />
+      <PatientId>c49a39cb-1eaa-4e76-b06b-2fd4dee0378a</PatientId>
+      <Name>23421412341234</Name>
+      <YearsOld>142343</YearsOld>
+      <PrimaryDiagnosis>1234243</PrimaryDiagnosis>
+      <Ward>Cardiology</Ward>
+      <DoctorId>264f428c-bbdc-44e4-b0eb-e965b7e62497</DoctorId>
+      <ArrivalDate>2026-12-10T17:44:49.9542285+03:00</ArrivalDate>
+      <ReleaseDate>2026-12-10T17:45:13.2840949+03:00</ReleaseDate>
+    </HospitalPatient>
   </PatientList>
   <CardList>
     <MedicalCard>
@@ -63,6 +85,27 @@
           <Done>true</Done>
           <PerformerName>Лебедев К.С. (Хирург)</PerformerName>
           <CompletedAt>2026-12-10T14:59:34.7782618+03:00</CompletedAt>
+        </MedicalOrder>
+      </Orders>
+    </MedicalCard>
+    <MedicalCard>
+      <ValidationErrors />
+      <OwnerPatientId>c49a39cb-1eaa-4e76-b06b-2fd4dee0378a</OwnerPatientId>
+      <InitialExamSummary>421314</InitialExamSummary>
+      <Orders />
+    </MedicalCard>
+    <MedicalCard>
+      <ValidationErrors />
+      <OwnerPatientId>0aba0341-afe5-4c6a-944b-0fef7b05cbdf</OwnerPatientId>
+      <InitialExamSummary>24524</InitialExamSummary>
+      <Orders>
+        <MedicalOrder xsi:type="InjectionOrder">
+          <ValidationErrors />
+          <OrderId>ac316d81-8c0f-4a22-91ce-89864cc7f40a</OrderId>
+          <Description>32412432</Description>
+          <Done>false</Done>
+          <CompletedAt xsi:nil="true" />
+          <Amount>234134</Amount>
         </MedicalOrder>
       </Orders>
     </MedicalCard>

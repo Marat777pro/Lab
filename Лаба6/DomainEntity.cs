@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using System.Text.RegularExpressions;
 
 namespace BusinessObjects.BusinessRules
 {
@@ -31,6 +32,23 @@ namespace BusinessObjects.BusinessRules
         public abstract bool Check(DomainEntity target);
     }
 
+    public class RegexRule : ValidationRule
+    {
+        private readonly string _pattern;
+
+        public RegexRule(string fieldName, string pattern, string message) : base(fieldName, message)
+        {
+            _pattern = pattern;
+        }
+
+        public override bool Check(DomainEntity target)
+        {
+            object raw = ExtractValue(target);
+            if (raw == null) return false;
+            return Regex.IsMatch(raw.ToString().Trim(), _pattern);
+        }
+    }
+
     public class NotEmptyRule : ValidationRule
     {
         public NotEmptyRule(string fieldName, string message) : base(fieldName, message) { }
@@ -43,17 +61,6 @@ namespace BusinessObjects.BusinessRules
         }
     }
 
-    public class GreaterThanZeroRule : ValidationRule
-    {
-        public GreaterThanZeroRule(string fieldName, string message) : base(fieldName, message) { }
-
-        public override bool Check(DomainEntity target)
-        {
-            object raw = ExtractValue(target);
-            if (raw == null) return false;
-            return Convert.ToDouble(raw) > 0;
-        }
-    }
     public class NumberRangeRule : ValidationRule
     {
         private readonly double _min;

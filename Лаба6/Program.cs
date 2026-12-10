@@ -1,7 +1,7 @@
 using System;
 using System.Windows.Forms;
 
-namespace HospitalUI
+namespace RailwayUI
 {
     static class Program
     {
@@ -10,14 +10,7 @@ namespace HospitalUI
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            try
-            {
-                Application.Run(new ClinicMainForm());
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.ToString(), "Ошибка запуска");
-            }
+            Application.Run(new RailwayMainForm());
         }
     }
 }
